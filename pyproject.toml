@@ -23,11 +23,18 @@ target-version = "py312"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+# v2.2.0 基线：在原有 E,F,I,UP,B 上增加安全(S)、异步(ASYNC)、RUF、SIM
+select = ["E", "F", "I", "UP", "B", "S", "ASYNC", "RUF", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# 测试里用 assert 是预期写法，S101 只对 tests 豁免
+"tests/**" = ["S101"]
 
 [tool.pyright]
 include = ["app", "tests", "alembic"]
 pythonVersion = "3.12"
+# v2.2.0 建议新项目用 standard（basic 会放过 Optional 解引用）。
+# 本仓库暂留 basic：切到 standard 会暴露既有类型问题，应单独 PR 先清零告警再改此处。
 typeCheckingMode = "basic"
 venvPath = "."
 venv = ".venv"
