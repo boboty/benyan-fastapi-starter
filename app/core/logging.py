@@ -8,10 +8,19 @@ from app.core.config import settings
 request_id_context: ContextVar[str] = ContextVar("request_id", default="-")
 LOG_RECORD_FIELDS = frozenset(logging.makeLogRecord({}).__dict__) | {"message", "asctime"}
 BASE_FIELDS = frozenset({"timestamp", "level", "service", "event", "request_id", "exception"})
-SENSITIVE_FIELDS = frozenset({
-    "password", "secret", "client_secret", "token", "access_token", "refresh_token",
-    "api_key", "authorization", "cookie",
-})
+SENSITIVE_FIELDS = frozenset(
+    {
+        "password",
+        "secret",
+        "client_secret",
+        "token",
+        "access_token",
+        "refresh_token",
+        "api_key",
+        "authorization",
+        "cookie",
+    }
+)
 
 
 class JsonFormatter(logging.Formatter):
@@ -39,9 +48,9 @@ class JsonFormatter(logging.Formatter):
 
 def configure_logging(json_output: bool) -> None:
     handler = logging.StreamHandler()
-    handler.setFormatter(JsonFormatter() if json_output else logging.Formatter(
-        "%(levelname)s %(name)s %(message)s"
-    ))
+    handler.setFormatter(
+        JsonFormatter() if json_output else logging.Formatter("%(levelname)s %(name)s %(message)s")
+    )
     logger = logging.getLogger("app")
     logger.handlers = [handler]
     logger.setLevel(logging.INFO)
