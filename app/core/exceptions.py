@@ -15,8 +15,9 @@ class ApplicationError(Exception):
 def error_response(request: Request, code: str, message: str, status_code: int) -> JSONResponse:
     return JSONResponse(
         status_code=status_code,
-        content={"error": {"code": code, "message": message,
-                           "request_id": request.state.request_id}},
+        content={
+            "error": {"code": code, "message": message, "request_id": request.state.request_id}
+        },
     )
 
 

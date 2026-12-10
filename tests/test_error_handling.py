@@ -9,8 +9,13 @@ def test_not_found() -> None:
     with TestClient(app) as client:
         response = client.get("/api/v1/not-found")
     assert response.status_code == 404
-    assert response.json() == {"error": {"code": "NOT_FOUND", "message": "Resource not found",
-                                           "request_id": response.headers["x-request-id"]}}
+    assert response.json() == {
+        "error": {
+            "code": "NOT_FOUND",
+            "message": "Resource not found",
+            "request_id": response.headers["x-request-id"],
+        }
+    }
 
 
 def test_validation_error() -> None:
@@ -48,9 +53,11 @@ def test_unexpected_error_hides_details() -> None:
     with TestClient(app, raise_server_exceptions=False) as client:
         response = client.get("/_test_unexpected_error")
     assert response.status_code == 500
-    assert response.json() == {"error": {
-        "code": "INTERNAL_ERROR",
-        "message": "Internal server error",
-        "request_id": response.headers["x-request-id"],
-    }}
+    assert response.json() == {
+        "error": {
+            "code": "INTERNAL_ERROR",
+            "message": "Internal server error",
+            "request_id": response.headers["x-request-id"],
+        }
+    }
     assert "secret internal detail" not in response.text

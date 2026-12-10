@@ -43,10 +43,16 @@ class RequestContextMiddleware:
             logger.exception("unhandled_error")
             if response_started:
                 raise
-            response = JSONResponse(status_code=500, content={"error": {
-                "code": "INTERNAL_ERROR", "message": "Internal server error",
-                "request_id": request_id,
-            }})
+            response = JSONResponse(
+                status_code=500,
+                content={
+                    "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "Internal server error",
+                        "request_id": request_id,
+                    }
+                },
+            )
             await response(scope, receive, send_with_id)
         finally:
             logger.info(
